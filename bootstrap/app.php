@@ -11,7 +11,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'registration.allowed' => \App\Http\Middleware\CheckRegistrationAllowed::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
